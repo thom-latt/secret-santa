@@ -18,7 +18,7 @@ COPY --from=web-builder /app/web/dist ./web/dist
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /app/secret-santa ./cmd/server
 
 # Stage 3: Minimal Production Runtime
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache upgrade && \
     apk --no-cache add ca-certificates tzdata su-exec && \
     addgroup -S santa && adduser -S -u 10001 -G santa santa && \
